@@ -18,3 +18,7 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Build output
+dist/
+*.tsbuildinfo
