@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Gutti Chaitanya Krishna — ML Engineer &amp; AI Backend</title>
+    <meta
+      name="description"
+      content="Portfolio of Gutti Chaitanya Krishna — Computer Science graduate focused on Machine Learning Engineering, Data Science, hybrid search/NLP systems, and production AI backends."
+    />
+
+    <!-- Open Graph -->
+    <meta
+      property="og:title"
+      content="Gutti Chaitanya Krishna — ML Engineer &amp; AI Backend"
+    />
+    <meta
+      property="og:description"
+      content="Projects, case studies, and experience in Machine Learning, hybrid search/NLP, FastAPI, Docker, and Google Cloud Run."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Gutti Chaitanya Krishna — ML Engineer &amp; AI Backend"
+    />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Gutti Chaitanya Krishna — ML Engineering, Data Science, and AI Backend projects."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before React hydrates -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+          ).matches;
+          if (stored === "dark" || (!stored && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body
+    class="bg-white text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-indigo-950 dark:selection:text-indigo-200"
+  >
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
