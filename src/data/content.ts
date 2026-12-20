@@ -140,7 +140,7 @@ export const PROJECTS: ProjectItem[] = [
       "97.1% F1 on the 72,134-article WELFake dataset. Diagnosed RoBERTa's near-perfect in-distribution accuracy as stylistic overfitting rather than true generalization, which justified the hybrid design for out-of-distribution robustness.",
     tech: ["Python", "RoBERTa", "Naive Bayes", "TF-IDF", "Flask", "React"],
     tags: ["ML", "NLP"],
-    githubUrl: "https://github.com/Chai4156",
+    githubUrl: "https://github.com/Chai4156/hybridfakenews",
   },
   {
     id: "hybrid-recommender",
@@ -156,7 +156,7 @@ export const PROJECTS: ProjectItem[] = [
       "Reduced cold-start friction by surfacing top-rated anchor titles before collaborative filtering kicks in, improving relevance from explicit dislike signals.",
     tech: ["Python", "TF-IDF", "Flask", "MongoDB", "Lovable", "TypeScript"],
     tags: ["ML", "Full-Stack"],
-    githubUrl: "https://github.com/Chai4156",
+    githubUrl: "https://github.com/Chai4156/hidden-scrolls-ai",
   },
 ];
 
