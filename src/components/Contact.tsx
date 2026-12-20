@@ -1,8 +1,42 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Copy, Github, Linkedin, Mail } from "lucide-react";
 import { PROFILE } from "../data/content";
 import { Reveal } from "./Reveal";
 
 export function Contact() {
+  const [copied, setCopied] = useState(false);
+  const timeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current !== null) {
+        window.clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = PROFILE.email;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "absolute";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    setCopied(true);
+    if (timeoutRef.current !== null) {
+      window.clearTimeout(timeoutRef.current);
+    }
+    timeoutRef.current = window.setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <section
       id="contact"
@@ -31,6 +65,28 @@ export function Contact() {
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 {PROFILE.email}
               </a>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label={copied ? "Email copied to clipboard" : "Copy email address"}
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+              >
+                {copied ? (
+                  <>
+                    <Check
+                      className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
+                      aria-hidden="true"
+                    />
+                    Copied!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4" aria-hidden="true" />
+                    Copy Email
+                  </>
+                )}
+              </button>
 
               <a
                 href={PROFILE.linkedin}
