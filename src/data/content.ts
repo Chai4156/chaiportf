@@ -19,10 +19,17 @@ export interface EducationItem {
   period: string;
 }
 
+export interface MetricItem {
+  value: string;
+  label: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
   year: string;
+  featured?: boolean;
+  metrics?: MetricItem[];
   oneLiner: string;
   problem: string;
   built: string;
@@ -97,11 +104,25 @@ export const EDUCATION: EducationItem[] = [
   },
 ];
 
+export const HERO_HIGHLIGHTS: MetricItem[] = [
+  { value: "180k+", label: "Series indexed in Koma" },
+  { value: "97.1%", label: "F1 score on WELFake" },
+  { value: "~60 ms", label: "FTS5 DB rerank time" },
+  { value: "3", label: "Engineering internships" },
+];
+
 export const PROJECTS: ProjectItem[] = [
   {
     id: "koma-recommender",
     title: "Koma — Hybrid Natural-Language Recommender",
     year: "2026",
+    featured: true,
+    metrics: [
+      { value: "180,302", label: "Indexed series" },
+      { value: "1,698", label: "Taxonomy tags" },
+      { value: "~60 ms", label: "DB rerank time" },
+      { value: "0", label: "Title hallucinations" },
+    ],
     oneLiner:
       "LLM-guided structured search & recommendation platform over 180,302 indexed series with zero title hallucinations.",
     problem:
@@ -130,6 +151,10 @@ export const PROJECTS: ProjectItem[] = [
     id: "hybrid-fake-news",
     title: "Hybrid Fake News Detection System",
     year: "2026",
+    metrics: [
+      { value: "97.1%", label: "F1 score" },
+      { value: "72,134", label: "WELFake articles" },
+    ],
     oneLiner:
       "Ensemble Naive Bayes + TF-IDF and fine-tuned RoBERTa classifier achieving 97.1% F1 on WELFake.",
     problem:

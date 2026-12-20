@@ -40,15 +40,23 @@ export function Navbar({
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#top"
-          aria-hidden={!showBrand}
-          tabIndex={showBrand ? 0 : -1}
-          className={`text-sm font-semibold tracking-tight text-slate-900 transition-all duration-200 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-400 ${
-            showBrand
-              ? "translate-y-0 opacity-100"
-              : "pointer-events-none -translate-y-1 opacity-0"
-          }`}
+          className="group inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-slate-900 transition-colors hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-400"
         >
-          {PROFILE.shortName}
+          <span
+            aria-hidden="true"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 font-mono text-[11px] font-semibold text-white shadow-sm transition-transform group-hover:scale-105 dark:bg-indigo-500 dark:text-slate-950"
+          >
+            CK
+          </span>
+          <span
+            className={`transition-all duration-200 ${
+              showBrand
+                ? "translate-y-0 opacity-100"
+                : "hidden sm:inline sm:opacity-90"
+            }`}
+          >
+            {PROFILE.shortName}
+          </span>
         </a>
 
         {/* Desktop nav */}

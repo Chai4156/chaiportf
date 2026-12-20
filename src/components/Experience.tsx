@@ -37,7 +37,7 @@ export function Experience() {
                       {item.company}
                     </p>
                   </div>
-                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <span className="font-mono text-xs font-medium text-slate-500 dark:text-slate-400">
                     {item.period}
                   </span>
                 </div>

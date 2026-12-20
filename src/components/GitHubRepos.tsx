@@ -20,7 +20,7 @@ export function GitHubRepos() {
     <section
       id="github"
       aria-labelledby="github-heading"
-      className="border-b border-slate-200/80 py-16 dark:border-slate-800/80 sm:py-20"
+      className="border-b border-slate-200/80 bg-slate-50/50 py-16 dark:border-slate-800/80 dark:bg-slate-900/25 sm:py-20"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -57,7 +57,7 @@ export function GitHubRepos() {
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-indigo-700"
+                  className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-indigo-700"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -74,7 +74,7 @@ export function GitHubRepos() {
                     </p>
                   </div>
 
-                  <div className="mt-4 flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+                  <div className="mt-4 flex items-center gap-4 font-mono text-[11px] text-slate-500 dark:text-slate-400">
                     {repo.language && (
                       <span className="inline-flex items-center gap-1.5">
                         <span

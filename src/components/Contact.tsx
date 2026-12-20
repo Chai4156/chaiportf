@@ -41,7 +41,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-16 sm:py-20"
+      className="bg-slate-50/50 py-16 dark:bg-slate-900/25 sm:py-20"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Reveal>
