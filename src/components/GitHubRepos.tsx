@@ -1,7 +1,11 @@
 import { ExternalLink, Github, Star } from "lucide-react";
-import { PROFILE } from "../data/content";
+import { PROFILE, PROJECTS } from "../data/content";
 import { SYNCED_REPOS } from "../data/repos";
 import { Reveal } from "./Reveal";
+
+function normalizeRepoUrl(url: string): string {
+  return url.trim().replace(/\/+$/, "").toLowerCase();
+}
 
 const LANGUAGE_COLORS: Record<string, string> = {
   Python: "bg-blue-500",
@@ -14,7 +18,13 @@ const LANGUAGE_COLORS: Record<string, string> = {
 };
 
 export function GitHubRepos() {
-  const hasRepos = SYNCED_REPOS.length > 0;
+  const featuredUrls = new Set(
+    PROJECTS.map((project) => normalizeRepoUrl(project.githubUrl))
+  );
+  const repos = SYNCED_REPOS.filter(
+    (repo) => !featuredUrls.has(normalizeRepoUrl(repo.url))
+  );
+  const hasRepos = repos.length > 0;
 
   return (
     <section
@@ -33,8 +43,8 @@ export function GitHubRepos() {
                 More on GitHub
               </h2>
               <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-                Public repositories from @{PROFILE.githubUsername}, synced
-                weekly (forks excluded).
+                Additional public repositories from @{PROFILE.githubUsername},
+                synced weekly (featured projects &amp; forks excluded).
               </p>
             </div>
 
@@ -50,8 +60,12 @@ export function GitHubRepos() {
           </div>
 
           {hasRepos ? (
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {SYNCED_REPOS.map((repo) => (
+            <div
+              className={`mt-8 grid gap-4 sm:grid-cols-2 ${
+                repos.length >= 3 ? "lg:grid-cols-3" : ""
+              }`}
+            >
+              {repos.map((repo) => (
                 <a
                   key={repo.id}
                   href={repo.url}
