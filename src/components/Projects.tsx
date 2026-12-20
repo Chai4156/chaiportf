@@ -1,22 +1,75 @@
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "../data/content";
 import { ProjectModal } from "./ProjectModal";
 import { Reveal } from "./Reveal";
 
+function updateProjectQueryParam(projectId: string | null) {
+  if (typeof window === "undefined") return;
+  const url = new URL(window.location.href);
+  if (projectId) {
+    url.searchParams.set("project", projectId);
+  } else {
+    url.searchParams.delete("project");
+  }
+  window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
+}
+
 export function Projects() {
   const [selectedTag, setSelectedTag] = useState<string>("All");
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [activeProject, setActiveProject] = useState<ProjectItem | null>(() => {
+    if (typeof window === "undefined") return null;
+    const param = new URLSearchParams(window.location.search).get("project");
+    return PROJECTS.find((p) => p.id === param) ?? null;
+  });
 
-  const tags = useMemo(() => {
-    const unique = Array.from(new Set(PROJECTS.flatMap((p) => p.tags)));
-    return ["All", ...unique];
+  const tagOptions = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const project of PROJECTS) {
+      for (const tag of project.tags) {
+        counts.set(tag, (counts.get(tag) ?? 0) + 1);
+      }
+    }
+    return [
+      { tag: "All", count: PROJECTS.length },
+      ...Array.from(counts.entries()).map(([tag, count]) => ({ tag, count })),
+    ];
   }, []);
 
   const filteredProjects = useMemo(() => {
     if (selectedTag === "All") return PROJECTS;
     return PROJECTS.filter((project) => project.tags.includes(selectedTag));
   }, [selectedTag]);
+
+  useEffect(() => {
+    updateProjectQueryParam(activeProject?.id ?? null);
+  }, [activeProject]);
+
+  const activeIndex = activeProject
+    ? filteredProjects.findIndex((p) => p.id === activeProject.id)
+    : -1;
+
+  const handleCloseModal = useCallback(() => {
+    setActiveProject(null);
+  }, []);
+
+  const handleNavigateModal = useCallback(
+    (direction: "prev" | "next") => {
+      if (filteredProjects.length <= 1) return;
+      const baseIndex =
+        activeIndex >= 0
+          ? activeIndex
+          : direction === "next"
+            ? -1
+            : 0;
+      const nextIndex =
+        direction === "next"
+          ? (baseIndex + 1) % filteredProjects.length
+          : (baseIndex - 1 + filteredProjects.length) % filteredProjects.length;
+      setActiveProject(filteredProjects[nextIndex]);
+    },
+    [activeIndex, filteredProjects]
+  );
 
   return (
     <section
@@ -44,7 +97,7 @@ export function Projects() {
               aria-label="Filter projects by category"
               className="flex flex-wrap gap-2"
             >
-              {tags.map((tag) => {
+              {tagOptions.map(({ tag, count }) => {
                 const isSelected = selectedTag === tag;
                 return (
                   <button
@@ -58,7 +111,16 @@ export function Projects() {
                         : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700"
                     }`}
                   >
-                    {tag}
+                    {tag}{" "}
+                    <span
+                      className={`font-mono text-[11px] ${
+                        isSelected
+                          ? "text-indigo-100 dark:text-slate-800"
+                          : "text-slate-400 dark:text-slate-500"
+                      }`}
+                    >
+                      ({count})
+                    </span>
                   </button>
                 );
               })}
@@ -232,7 +294,10 @@ export function Projects() {
 
       <ProjectModal
         project={activeProject}
-        onClose={() => setActiveProject(null)}
+        onClose={handleCloseModal}
+        onNavigate={handleNavigateModal}
+        currentIndex={activeIndex >= 0 ? activeIndex : undefined}
+        totalCount={activeIndex >= 0 ? filteredProjects.length : undefined}
       />
     </section>
   );
