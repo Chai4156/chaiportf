@@ -10,18 +10,18 @@ export interface SyncedRepo {
 
 export const SYNCED_REPOS: SyncedRepo[] = [
   {
-    "id": 1471810328,
-    "name": "Koma_recommender",
-    "description": "Gen AI application that recommends titles based on user's preference and liked titles",
-    "url": "https://github.com/Chai4156/Koma_recommender",
-    "language": "TypeScript",
-    "stars": 0
-  },
-  {
     "id": 1498137347,
     "name": "chaiportf",
     "description": "My own portfolio",
     "url": "https://github.com/Chai4156/chaiportf",
+    "language": "TypeScript",
+    "stars": 0
+  },
+  {
+    "id": 1471810328,
+    "name": "Koma_recommender",
+    "description": "Gen AI application that recommends titles based on user's preference and liked titles",
+    "url": "https://github.com/Chai4156/Koma_recommender",
     "language": "TypeScript",
     "stars": 0
   },
